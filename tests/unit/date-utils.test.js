@@ -334,3 +334,18 @@ describe('formatDateWithWeekday', () => {
     expect(result).toBe('invalid');
   });
 });
+
+describe('2027年の祝日と料金タイプ', () => {
+  it.each([
+    ['2027-01-10', 'saturday', '成人の日の前日（日曜、連休中日）'],
+    ['2027-01-11', 'sunday', '成人の日（連休最終日）'],
+    ['2027-01-12', 'weekday', '成人の日の翌日'],
+    ['2027-03-21', 'saturday', '春分の日（日曜、連休中日）'],
+    ['2027-03-22', 'sunday', '振替休日（連休最終日）'],
+    ['2027-05-02', 'saturday', 'GWの日曜（連休中日）'],
+    ['2027-05-04', 'saturday', 'みどりの日（連休中日）'],
+    ['2027-05-05', 'sunday', 'こどもの日（連休最終日）'],
+  ])('%s は %s: %s', (date, expected) => {
+    expect(getRateType(date)).toBe(expected);
+  });
+});
